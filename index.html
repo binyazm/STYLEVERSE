@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="STYLEVERSE — کمد دیجیتال و استایل‌ساز شخصی">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>STYLEVERSE | استایل خودت را بساز</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Styleverse home"><span class="brand-mark">S</span><span>STYLE<span>VERSE</span><small>YOUR DIGITAL WARDROBE</small></span></a>
+      <nav class="side-nav">
+        <button class="nav-link active" data-view="studio"><i>✳</i> استایل‌ساز</button>
+        <button class="nav-link" data-view="wardrobe"><i>▦</i> کمد من</button>
+        <button class="nav-link" data-view="saved"><i>♡</i> استایل‌های ذخیره‌شده</button>
+      </nav>
+      <div class="sidebar-note"><span class="tiny-dot"></span> نسخه شخصی شما<br><small>اطلاعات روی همین دستگاه ذخیره می‌شود.</small></div>
+      <div class="side-footer">DESIGNED TO DEFINE YOU <b>✦</b></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">S</span> STYLEVERSE</div>
+        <div class="top-copy"><span class="eyebrow">THE ART OF GETTING DRESSED</span><h1 id="page-title">استایل خودت را خلق کن<span>.</span></h1></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="open-upload" title="افزودن لباس">＋</button>
+          <div class="avatar">S</div>
+        </div>
+      </header>
+
+      <section id="studio-view" class="view active">
+        <div class="intro-row">
+          <div><p class="muted">ترکیب کن، تجربه کن، امضای خودت را بساز.</p></div>
+          <div class="mode-switch" role="group" aria-label="حالت نمایش">
+            <button class="mode-btn active" data-mode="flat">چیدمان لباس‌ها</button>
+            <button class="mode-btn" data-mode="model">روی مدل</button>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <section class="canvas-panel">
+            <div class="panel-head"><div><span class="eyebrow">YOUR CANVAS</span><h2>بوم استایل</h2></div><span class="live-pill"><i></i> LIVE PREVIEW</span></div>
+            <div class="canvas flat-canvas" id="outfit-canvas">
+              <div class="canvas-watermark">STYLE<br>VERSE</div>
+              <div class="empty-state" id="empty-state"><div class="empty-symbol">✳</div><h3>استایلت هنوز خالیه</h3><p>از کاتالوگ یک آیتم انتخاب کن<br>یا لباس خودت را اضافه کن.</p></div>
+              <div class="flat-items" id="flat-items"></div>
+              <div class="model-preview" id="model-preview" hidden>
+                <div class="model-shadow"></div>
+                <div class="model-head"></div><div class="model-neck"></div>
+                <div class="model-body"><div class="model-top" id="model-top"></div><div class="model-bottom" id="model-bottom"></div></div>
+                <div class="model-arm left"></div><div class="model-arm right"></div>
+                <div class="model-leg left"></div><div class="model-leg right"></div>
+                <div class="model-shoes"><span></span><span></span></div>
+                <div class="model-bag" id="model-bag"></div>
+                <div class="model-accessory" id="model-accessory"></div>
+              </div>
+            </div>
+            <div class="canvas-tools">
+              <div class="selected-count"><b id="selected-count">۰</b> آیتم انتخاب‌شده</div>
+              <div class="tool-actions"><button class="text-btn" id="clear-outfit">پاک‌کردن بوم</button><button class="gold-btn" id="save-outfit">ذخیره استایل <span>↗</span></button></div>
+            </div>
+          </section>
+
+          <section class="catalog-panel">
+            <div class="panel-head catalog-heading"><div><span class="eyebrow">CURATED COLLECTION</span><h2>انتخاب آیتم</h2></div><span class="item-total" id="item-total">۰ آیتم</span></div>
+            <div class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="جست‌وجوی لباس، کفش، کیف..." aria-label="جست‌وجو"></div>
+            <div class="category-tabs" id="category-tabs">
+              <button class="cat-tab active" data-category="all">همه</button>
+              <button class="cat-tab" data-category="top">لباس</button>
+              <button class="cat-tab" data-category="bottom">شلوار</button>
+              <button class="cat-tab" data-category="shoes">کفش</button>
+              <button class="cat-tab" data-category="bag">کیف</button>
+              <button class="cat-tab" data-category="accessory">اکسسوری</button>
+            </div>
+            <div class="product-grid" id="product-grid"></div>
+            <button class="upload-inline" id="open-upload-2"><span>＋</span> افزودن آیتم از گالری گوشی</button>
+          </section>
+        </div>
+      </section>
+
+      <section id="wardrobe-view" class="view">
+        <div class="section-banner"><div><span class="eyebrow">MY PERSONAL COLLECTION</span><h2>کمد دیجیتال من</h2><p>لباس‌های آماده و آیتم‌هایی که خودت اضافه کرده‌ای.</p></div><button class="gold-btn" id="wardrobe-upload">＋ افزودن آیتم</button></div>
+        <div class="wardrobe-stats"><div><b id="wardrobe-count">۰</b><span>آیتم در کمد</span></div><div><b id="custom-count">۰</b><span>آیتم شخصی</span></div></div>
+        <div class="product-grid wardrobe-grid" id="wardrobe-grid"></div>
+      </section>
+
+      <section id="saved-view" class="view">
+        <div class="section-banner"><div><span class="eyebrow">YOUR STYLE ARCHIVE</span><h2>استایل‌های ذخیره‌شده</h2><p>ترکیب‌های محبوبت را نگه دار و دوباره ویرایش کن.</p></div></div>
+        <div class="saved-grid" id="saved-grid"></div>
+      </section>
+
+      <footer class="mobile-footer"><span>STYLEVERSE</span><span>FIND YOUR OWN FORM <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <dialog id="upload-dialog" class="modal">
+    <form id="upload-form" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow">MAKE IT YOURS</span><h2>افزودن به کمد</h2></div><button type="button" class="close-btn" id="close-upload">×</button></div>
+      <label class="upload-zone" for="image-file"><span class="upload-icon">↑</span><b>تصویر آیتم را انتخاب کن</b><small>JPG، PNG یا WEBP · تصویر فقط روی دستگاه خودت ذخیره می‌شود</small><img id="upload-preview" alt="پیش‌نمایش تصویر" hidden></label>
+      <input id="image-file" type="file" accept="image/*" required>
+      <label class="field-label">نام آیتم<input id="item-name" type="text" placeholder="مثلاً کت جین آبی" required maxlength="45"></label>
+      <label class="field-label">دسته‌بندی<select id="item-category"><option value="top">لباس بالا‌تنه</option><option value="bottom">شلوار و دامن</option><option value="shoes">کفش</option><option value="bag">کیف</option><option value="accessory">اکسسوری</option></select></label>
+      <button class="gold-btn full-btn" type="submit">افزودن به کمد <span>↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="save-dialog" class="modal small-modal">
+    <form id="save-form" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow">KEEP THE LOOK</span><h2>ذخیره استایل</h2></div><button type="button" class="close-btn" id="close-save">×</button></div>
+      <label class="field-label">نام استایل<input id="outfit-name" type="text" placeholder="مثلاً کژوال روزمره" maxlength="40" required></label>
+      <button class="gold-btn full-btn" type="submit">ذخیره کن <span>↗</span></button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

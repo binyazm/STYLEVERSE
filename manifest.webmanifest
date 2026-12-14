@@ -1,0 +1,20 @@
+{
+  "name": "STYLEVERSE — Digital Wardrobe",
+  "short_name": "STYLEVERSE",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#151512",
+  "description": "کمد دیجیتال و استایل‌ساز شخصی",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
